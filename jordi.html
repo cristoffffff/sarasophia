@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jordi El Niño Pollo | La Tradición del Buen Asado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* === Variables y Configuración Global === */
+        :root {
+            --color-rojo-principal: #AA1E1E; /* Rojo Borgoña Fuerte */
+            --color-dorado-acento: #FFC300; /* Dorado Brillante */
+            --color-gris-oscuro: #2C3A47;
+            --color-fondo-claro: #F8F8F8;
+            --fuente-titulo: 'Oswald', sans-serif;
+            --fuente-cuerpo: 'Roboto', sans-serif;
+            --sombra-card: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* === Reset y Base === */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--fuente-cuerpo);
+            color: var(--color-gris-oscuro);
+            line-height: 1.6;
+            background-color: var(--color-fondo-claro);
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--color-rojo-principal);
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: var(--color-dorado-acento);
+        }
+
+        h1, h2, h3 {
+            font-family: var(--fuente-titulo);
+            color: var(--color-gris-oscuro);
+        }
+
+        /* === Layouts Comunes === */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-heading h2 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            color: var(--color-rojo-principal);
+            display: inline-block;
+            padding-bottom: 10px;
+            position: relative;
+        }
+
+        .section-heading h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--color-dorado-acento);
+            border-radius: 2px;
+        }
+
+        /* === Header y Navegación (Sticky y Transparente) === */
+        .header {
+            background-color: var(--color-rojo-principal);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--color-dorado-acento);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li a {
+            color: white;
+            padding: 28px 18px;
+            font-weight: 500;
+            text-transform: uppercase;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .nav-links li a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--color-dorado-acento);
+        }
+
+        /* === Hero Section (Full-width Background) === */
+        .hero {
+            position: relative;
+            height: 80vh; /* Utilización de viewport height */
+            background: url('img/hero-chicken-premium.jpg') center center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5); /* Oscurece la imagen */
+        }
+
+        .hero-content {
+            z-index: 5;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        /* Keyframe para animación de entrada */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Botón de Llamada a la Acción (CTA) */
+        .btn-cta {
+            background-color: var(--color-dorado-acento);
+            color: var(--color-rojo-principal);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-block;
+        }
+
+        .btn-cta:hover {
+            background-color: white;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 195, 0, 0.5);
+        }
+
+        /* === Sección de Menú Destacado (CSS Grid) === */
+        .menu-featured {
+            padding: 80px 0;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive Grid */
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .menu-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--sombra-card);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--color-rojo-principal);
+        }
+
+        .card-info .price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--color-dorado-acento);
+            margin-top: 10px;
+        }
+
+        /* === Sección de Ubicación y Contacto === */
+        .location-contact {
+            padding: 80px 0;
+            background-color: var(--color-gris-oscuro);
+            color: white;
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .map-container {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--sombra-card);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 350px;
+            border: 0;
+        }
+
+        .contact-info h3 {
+            color: var(--color-dorado-acento);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* === Footer === */
+        .footer {
+            background-color: #1a1a1a;
+            color: #ccc;
+            padding: 40px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding-bottom: 20px;
+        }
+
+        .footer-section {
+            width: 25%;
+            padding: 15px;
+        }
+
+        .footer-section h4 {
+            color: white;
+            border-bottom: 2px solid var(--color-dorado-acento);
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+
+        .social-links {
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: var(--color-dorado-acento);
+            font-size: 1.5rem;
+            margin-right: 15px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            font-size: 0.9rem;
+        }
+
+        /* === Media Queries (Responsiveness Avanzado) === */
+        @media (max-width: 992px) {
+            .hero-content h1 { font-size: 3rem; }
+            .hero-content p { font-size: 1.3rem; }
+            .location-grid { grid-template-columns: 1fr; }
+            .contact-info { margin-top: 30px; }
+            .footer-section { width: 50%; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; height: auto; padding: 15px 0; }
+            .nav-links { margin-top: 10px; }
+            .nav-links li a { padding: 10px 10px; font-size: 0.9em; }
+            .footer-content { flex-direction: column; align-items: center; }
+            .footer-section { width: 90%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    JORDI EL NIÑO <span>POLLO</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#inicio">INICIO</a></li>
+                    <li><a href="#menu">MENÚ</a></li>
+                    <li><a href="#ofertas">OFERTAS</a></li>
+                    <li><a href="#ubicacion">UBICACIÓN</a></li>
+                    <li><a href="#contacto">CONTACTO</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>La competencia nos tiene celos.</h1>
+                <p>Y es que nadie maneja la pechuga y el muslo con tanta pasión como Jordi.</p>
+                
+                <a href="#menu" class="btn-cta">EXPLORA EL MENÚ</a>
+            </div>
+        </section>
+
+        <section id="menu" class="menu-featured">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Nuestros Platos Estrella</h2>
+                </div>
+                <div class="menu-grid">
+                    
+                    <article class="menu-card">
+                        <img src="img/pollo-asado-clasico.jpg" alt="Pollo Asado Clásico">
+                        <div class="card-info">
+                            <h3>Pollo Asado Clásico Gourmet</h3>
+                            <p>Cocinado lentamente para una jugosidad incomparable. Viene con patatas y salsa especial.</p>
+                            <span class="price">$19.50</span>
+                        </div>
+                    </article>
+
+                    <article class="menu-card">
+                        <img src="img/alitas-picantes.jpg" alt="Alitas Ahumadas con Chipotle">
+                        <div class="card-info">
+                            <h3>Alitas Ahumadas con Chipotle</h3>
+                            <p>Crujientes, ahumadas y con un toque picante balanceado. Perfecto para compartir.</p>
+                            <span class="price">$12.00</span>
+                        </div>
+                    </article>
+
+                    <article class="menu-card">
+                        <img src="img/burger-de-pollo.jpg" alt="Hamburguesa de Pollo Crunchy">
+                        <div class="card-info">
+                            <h3>Hamburguesa de Pollo Crunchy</h3>
+                            <p>Pechuga marinada, rebozado crujiente, queso fundido y pan brioche artesanal.</p>
+                            <span class="price">$9.99</span>
+                        </div>
+                    </article>
+                    
+                    <article class="menu-card" id="ofertas">
+                        <img src="img/oferta-familiar.jpg" alt="Oferta Familiar">
+                        <div class="card-info">
+                            <h3>¡PACK FAMILIAR JORDI!</h3>
+                            <p>2 Pollos Asados completos, 1 ración de patatas y 4 bebidas. ¡Ahorra!</p>
+                            <span class="price">$39.99</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="ubicacion" class="location-contact">
+            <div class="container">
+                <div class="section-heading">
+                    <h2 style="color: white;">Encuéntranos y Contáctanos</h2>
+                </div>
+                <div class="location-grid">
+                    
+                    <div class="map-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15316.59020942691!2d-3.703790249999999!3d40.4167754!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd42289f6b4d3f5f%3A0x8673f8a0a9e7f72!2sPuerta%20del%20Sol!5e0!3m2!1ses!2spe!4v1702758800000" 
+                            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+
+                    <div class="contact-info">
+                        <h3>Visítanos o Haz tu Pedido</h3>
+                        <p><i class="fas fa-map-marker-alt" style="color: var(--color-dorado-acento);"></i> Dirección: Calle del Sabor, 45, 28013 Madrid</p>
+                        <p><i class="fas fa-phone" style="color: var(--color-dorado-acento);"></i> Pedidos: +34 91 555 7777</p>
+                        <p><i class="fas fa-envelope" style="color: var(--color-dorado-acento);"></i> Email: <a href="mailto:pedidos@jordipollo.com" style="color: white;">pedidos@jordipollo.com</a></p>
+                        
+                        <h3 style="margin-top: 40px;">Horario de Atención</h3>
+                        <p>Lunes a Sábado: 12:00h - 16:00h | 19:30h - 23:00h</p>
+                        <p>Domingo: 12:00h - 17:00h (Solo Delivery)</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                
+                <div class="footer-section">
+                    <h4>Jordi El Niño Pollo</h4>
+                    <p>La mejor pollería de la ciudad con la receta tradicional que nos hace únicos.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <p><a href="#menu">Menú Completo</a></p>
+                    <p><a href="#ofertas">Promociones</a></p>
+                    <p><a href="#">Política de Privacidad</a></p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Síguenos en Redes</h4>
+                    <div class="social-links">
+                        <a href="#" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+            </div>
+            <div class="footer-bottom">
+                © 2025 Jordi El Niño Pollo. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
